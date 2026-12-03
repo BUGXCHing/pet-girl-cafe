@@ -1,0 +1,7 @@
+ClockTick.wav 20.0 s join jumps [0.0005798, 0.000885] 99th-percentile natural steps [0.0513916, 0.0834357] 50ms edge RMS [0.00123, 0.0019971] [0.0011452, 0.0018602] clipped 0
+DeskLampHum.wav 7.794417 s join jumps [0.0596619, 0.0452576] 99th-percentile natural steps [0.2070117, 0.1569324] 50ms edge RMS [0.0526225, 0.0398972] [0.052689, 0.0399473] clipped 0
+GoBoardStroke.wav 34.67 s join jumps [0.0051575, 0.0051575] 99th-percentile natural steps [0.1155701, 0.1155701] 50ms edge RMS [0.0172346, 0.0172346] [0.021626, 0.021626] clipped 0
+GoBowlPebbles.wav 5.65 s join jumps [0.0, 0.0] 99th-percentile natural steps [0.0274664, 0.0162964] 50ms edge RMS [0.0, 0.0] [0.0, 0.0] clipped 1
+HearthFire.wav 21.0 s join jumps [0.0009155, 0.0018005] 99th-percentile natural steps [0.0265204, 0.0514526] 50ms edge RMS [0.027239, 0.0528306] [0.0460951, 0.0894036] clipped 0
+RainHeavy.wav 36.0 s join jumps [0.0244141, 0.0118103] 99th-percentile natural steps [0.1446844, 0.0782471] 50ms edge RMS [0.1111428, 0.0585393] [0.1047451, 0.0527408] clipped 0
+RainLight.wav 60.0 s join jumps [0.006073, 0.0159912] 99th-percentile natural steps [0.0812378, 0.0480347] 50ms edge RMS [0.0927478, 0.0582669] [0.0748234, 0.0489249] clipped 0

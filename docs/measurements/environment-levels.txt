@@ -1,0 +1,51 @@
+Measurements: integrated LUFS, 400 ms active P90 LUFS, true peak dBTP
+Singles: one WAV. Mixes: 60 seconds of looped stereo PCM before encoding.
+P90 uses 100 ms hops and windows above max(-70 LUFS, integrated - 10 LU).
+board quiet (-33.2, -29.7, -16.1) (-39.8, -36.2, -22.7)
+board loud (-27.3, -23.8, -10.2) (-30.8, -27.3, -13.8)
+bowls quiet (-39.6, -36.2, -10.4) (-38.5, -35.1, -9.3)
+bowls loud (-33.8, -30.2, -4.4) (-31.5, -27.9, -2.1)
+clock quiet (-34.6, -31.9, -10.8) (-38.4, -36.0, -14.9)
+clock loud (-28.3, -25.6, -4.4) (-30.2, -27.4, -6.3)
+hearth quiet (-34.5, -32.7, -9.9) (-37.0, -35.2, -12.4)
+hearth loud (-28.2, -26.4, -3.6) (-28.2, -26.4, -3.6)
+lamp quiet (-36.8, -36.4, -22.8) (-41.4, -41.0, -27.4)
+lamp loud (-29.8, -29.4, -15.8) (-32.4, -32.1, -18.5)
+window quiet (-27.9, -26.1, -9.2) (-38.2, -36.3, -19.5)
+window loud (-21.4, -20.3, -5.7) (-29.0, -27.9, -13.3)
+hearth lamp quiet
+previous phase0 (-32.5, -31.1, -9.9) random min/max [(-32.5, -32.4), (-31.2, -31.0), (-9.9, -9.6)]
+trial phase0 (-35.6, -34.1, -12.4) random min/max [(-35.7, -35.6), (-34.2, -34.0), (-12.4, -12.2)]
+window board quiet
+previous phase0 (-27.1, -25.4, -9.1) random min/max [(-27.1, -27.0), (-25.6, -25.0), (-9.3, -8.6)]
+trial phase0 (-36.4, -34.6, -18.9) random min/max [(-36.5, -36.2), (-34.9, -34.0), (-19.5, -18.5)]
+window hearth lamp quiet
+previous phase0 (-26.6, -25.1, -9.0) random min/max [(-26.6, -26.6), (-25.2, -25.0), (-9.3, -8.7)]
+trial phase0 (-33.7, -32.4, -12.3) random min/max [(-33.7, -33.7), (-32.5, -32.2), (-12.4, -12.0)]
+window board hearth lamp quiet
+previous phase0 (-26.0, -24.6, -8.4) random min/max [(-26.0, -25.9), (-24.6, -24.1), (-9.3, -8.5)]
+trial phase0 (-33.0, -31.5, -11.4) random min/max [(-33.1, -32.9), (-31.7, -31.3), (-12.3, -11.9)]
+six sources quiet
+previous phase0 (-25.6, -24.2, -6.5) random min/max [(-25.7, -25.5), (-24.3, -23.8), (-8.9, -6.8)]
+trial phase0 (-32.1, -30.5, -7.8) random min/max [(-32.2, -32.0), (-30.6, -30.2), (-9.0, -7.7)]
+hearth lamp loud
+previous phase0 (-25.9, -24.6, -3.6) random min/max [(-25.9, -25.9), (-24.6, -24.5), (-3.6, -3.3)]
+trial phase0 (-26.8, -25.3, -3.6) random min/max [(-26.9, -26.8), (-25.4, -25.2), (-3.6, -3.4)]
+window board loud
+previous phase0 (-20.7, -19.3, -5.5) random min/max [(-20.8, -20.5), (-19.7, -19.2), (-5.8, -4.2)]
+trial phase0 (-27.3, -25.7, -11.4) random min/max [(-27.5, -27.2), (-26.0, -25.2), (-12.4, -10.5)]
+window hearth lamp loud
+previous phase0 (-20.2, -19.4, -3.3) random min/max [(-20.2, -20.0), (-19.4, -19.0), (-3.4, -2.5)]
+trial phase0 (-24.8, -23.7, -3.5) random min/max [(-24.8, -24.7), (-23.7, -23.6), (-3.6, -3.0)]
+window board hearth lamp loud
+previous phase0 (-19.6, -18.4, -2.4) random min/max [(-19.6, -19.4), (-18.6, -18.3), (-3.3, -1.6)]
+trial phase0 (-24.1, -22.8, -2.7) random min/max [(-24.1, -24.0), (-22.9, -22.5), (-3.4, -2.5)]
+six sources loud
+previous phase0 (-19.2, -18.2, -1.7) random min/max [(-19.4, -19.0), (-18.3, -17.8), (-2.8, 0.2)]
+trial phase0 (-23.3, -21.9, -0.8) random min/max [(-23.4, -23.2), (-22.0, -21.6), (-1.6, -0.2)]
+window loud with quiet board hearth lamp
+previous phase0 (-21.0, -20.0, -5.7) random min/max [(-21.1, -20.7), (-20.2, -19.7), (-5.7, -4.9)]
+trial phase0 (-28.0, -27.0, -11.7) random min/max [(-28.1, -27.8), (-27.1, -26.8), (-12.1, -10.5)]
+window quiet with loud board hearth lamp
+previous phase0 (-22.5, -20.9, -2.2) random min/max [(-22.7, -22.4), (-21.1, -20.7), (-3.5, -3.0)]
+trial phase0 (-25.4, -23.7, -2.6) random min/max [(-25.6, -25.3), (-24.0, -23.5), (-3.6, -3.0)]

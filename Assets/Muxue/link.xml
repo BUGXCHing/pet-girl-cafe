@@ -1,0 +1,6 @@
+<linker>
+  <!-- Unity Web calls this callback from its native player loop. -->
+  <assembly fullname="UnityEngine.ContentLoadModule" ignoreIfMissing="1">
+    <type fullname="Unity.Loading.ContentLoadingSystem" preserve="methods" />
+  </assembly>
+</linker>

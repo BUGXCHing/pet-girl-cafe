@@ -1,0 +1,17 @@
+角色原设定见 Muxue-Original.jpg。角色名为墨雪，黑色的墨、白色的雪。观众视角左眼银白，右眼深色，虹膜留有反光与高光。
+棋室的场景、角色和道具由内置图像生成工具参照原设定绘制，再配准切分。补画的墙面和桌面填充原本被前景物件遮挡的位置。
+窗户的两档雨声经试听选定。两段均取自 Freesound 的 HQ MP3 试听源，整理为可复用的立体声 WAV。
+小雨 RainLight，TSP-Talk，CC0，截取原录音约 30:00 至 31:00。https://freesound.org/people/TSP-Talk/sounds/845519/
+大雨 RainHeavy，JW_Audio，CC0，截取原录音约 00:54 至 01:30。https://freesound.org/people/JW_Audio/sounds/812182/
+两个循环各用 0.8 秒等功率交叠衔接首尾，循环时长分别为 60 秒和 36 秒；WAV 的 smpl 记录循环采样边界。窗户 Prefab 保存两个音轨与音量配置。
+
+壁炉 HearthFire，NomadApe，《Fire crackling in fireplace》，CC0。取 F2 官方 HQ 试听约 00:49–01:11 的稳定燃烧段，循环 21 秒。https://freesound.org/people/NomadApe/sounds/444920/
+座钟 ClockTick，ZoeVixen，《Clock ticking.wav》，CC0。取 T2 官方 HQ 试听中完整偶数个节拍，在两拍间交叠底噪。https://freesound.org/people/ZoeVixen/sounds/417593/
+台灯 DeskLampHum，keus92，《lamp_with_noise.wav》，CC0。取 L1 官方 MP3 试听约 00:02.32–00:10.47，按电流声的相位对齐。https://freesound.org/people/keus92/sounds/502770/
+三者均写入 WAV smpl 循环点。各自的轻档和强档共用一个持续播放的音源，由对应 Prefab 控制音量。
+
+棋盒已选 Q4。Dalibor，《pebbles in the hand.wav》，CC0。试听用原音 3.24–4.86 秒和 28.30–30.65 秒两段手中拢动小石子的动作。保留试听版的两次动作与停顿，循环 5.65 秒。https://freesound.org/people/Dalibor/sounds/34174/
+
+棋盘 GoBoardStroke，项目作者提供的语音备忘录《棋盘音效》。保留约 00:00.82–00:35.75 的原始轻抚节奏，首尾用 0.26 秒房间底噪交叠，循环 34.67 秒。
+
+墨雪保留两个可替换的声音槽。在线版的两段 ASMR 由 まひなちゃん（@mahina_asmr）创作，已获许可用于线上作品。开源工程的角色音频槽留空，素材授权清单见仓库根目录 ASSETS.md。

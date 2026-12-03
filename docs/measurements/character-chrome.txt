@@ -1,0 +1,25 @@
+PASS Unity build loaded, compressed ASMR cached without PCM decode {"quiet": {"file": "MuxueASMR1.mp3", "gain": 0.3499999940395355}, "loud": {"file": "MuxueASMR2.mp3", "gain": 0.3499999940395355}}
+PASS page revisit loads the room audio from persistent cache with audio HTTP blocked
+PASS neither gate enabled
+PASS board-only gate
+PASS bowls-only gate
+PASS short tap with both gates
+PASS release at 4.4s with both gates
+PASS drag away and return with both gates
+PASS long press 1 5015 ms + continued hold
+PASS compressed audio through room mix {'index': 0, 'gain': 0.3499999940395355, 'output': 0, 'time': 5.92, 'duration': 911.76, 'paused': False, 'loop': True, 'length': 19451987, 'fingerprint': 1158615679, 'error': None, 'local': True, 'state': 'running'}
+PASS clock hands still update while ASMR plays offline 425 changed pixels
+PASS ASMR1 produces output in isolation with both gates off
+PASS compressed audio wraps from end to beginning offline 0
+PASS long press 2 5014 ms 
+PASS compressed audio through room mix {'index': 1, 'gain': 0.3499999940395355, 'output': 0, 'time': 0.72, 'duration': 859.818667, 'paused': False, 'loop': True, 'length': 18344019, 'fingerprint': 2703637386, 'error': None, 'local': True, 'state': 'running'}
+PASS compressed audio wraps from end to beginning offline 1
+PASS active WebAudio source 3 20 2 [[0.1860000044107437, 0.25]] {'peak': 0.41351318359375, 'fingerprint': 145780519}
+PASS clock audio remains independently switchable during ASMR2
+PASS long press 0 5014 ms 
+PASS ASMR2 → off immediately re-locks with both gates off
+PASS long press 1 5015 ms 
+PASS compressed audio through room mix {'index': 2, 'gain': 0.3499999940395355, 'output': 0, 'time': 0.718202, 'duration': 911.76, 'paused': False, 'loop': True, 'length': 19451987, 'fingerprint': 1158615679, 'error': None, 'local': True, 'state': 'running'}
+PASS switched ASMR1 → ASMR2 → off with both gates off and no network requests
+PASS reload resets lock
+PASS all staged Unity WebGL checks

@@ -1,0 +1,4 @@
+Stress case: align per-source same-polarity sample peaks in one channel.
+These offsets are deliberately chosen, distinct from the random trials.
+previous (0, 1, 6.4) (0, -1, 6.8) (1, 1, 6.4) (1, -1, 6.9) 
+trial (0, 1, 4.8) (0, -1, 5.7) (1, 1, 5.1) (1, -1, 5.7) 

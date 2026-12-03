@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="help" href="RoomAudio/credits.html" title="声音来源">
+  <link rel="preload" href="Entry/room.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="Entry/hit.png" as="image">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #f4e4d1;
+      background: #171312;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      width: min(100%, 1440px);
+      margin-inline: auto;
+      padding: max(12px, env(safe-area-inset-top))
+               max(12px, env(safe-area-inset-right))
+               max(12px, env(safe-area-inset-bottom))
+               max(12px, env(safe-area-inset-left));
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 10px;
+    }
+    h1 { margin: 0; font-size: clamp(1.125rem, 4vw, 1.75rem); font-weight: 650; }
+    button, progress { accent-color: #d39e6a; }
+    button {
+      min-height: 44px;
+      padding: 6px 14px;
+      border: 1px solid #785d47;
+      border-radius: 8px;
+      color: inherit;
+      background: #2e211a;
+      font: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    #stage {
+      display: grid;
+      position: relative;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0c0909;
+    }
+    #unity-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #entry-room {
+      position: absolute; width: 100%; height: 100%; overflow: hidden;
+      touch-action: none; user-select: none; -webkit-touch-callout: none;
+    }
+    #entry-room[hidden] { display: none; }
+    #entry-room img { position: absolute; pointer-events: none; }
+    .entry-image { inset: 0; width: 100%; height: 100%; }
+    [data-light] { opacity: 0; transition: opacity .18s; }
+    [data-light="lamp"] { left: 10.156%; top: 14.931%; width: 29.004%; height: 59.375%; }
+    [data-light="hearth"] { left: 81.445%; top: 13.889%; width: 18.555%; height: 24.306%; }
+    [data-light="window"] { left: 1.758%; top: 5.382%; width: 26.953%; height: 30.729%; }
+    .entry-touch { position: absolute; opacity: 0; pointer-events: none; width: 30px; height: 30px;
+      margin: -15px; border: 1px solid #efdbb8; border-radius: 50%; }
+    #engine-retry { position: absolute; bottom: 6px; right: 6px; }
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: clamp(16px, 3.2vmin, 28px);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: radial-gradient(ellipse at center, #0c1016 0, #040509 72%);
+    }
+    #loading[hidden] { display: none; }
+    .room-title { font-size: 1.6rem; letter-spacing: .16em; }
+    #load-progress {
+      appearance: none;
+      -webkit-appearance: none;
+      width: clamp(84px, 17vmin, 118px);
+      height: 2px;
+      border: 0;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #28323b;
+      color: #98b3c4;
+      accent-color: #98b3c4;
+    }
+    #load-progress::-webkit-progress-bar { background: #28323b; }
+    #load-progress::-webkit-progress-value { background: #98b3c4; }
+    #load-progress::-moz-progress-bar { background: #98b3c4; }
+    #load-message { color: #bcc5cf; font-size: .875rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    #resume-room { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+    #exit-fullscreen { display: none; }
+    html.room-immersive { overflow: hidden; background: #000; }
+    #stage.room-immersive {
+      --screen-width: 100vw;
+      --screen-height: 100vh;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --room-width: calc(var(--screen-width) - var(--safe-left) - var(--safe-right));
+      --room-height: calc(var(--screen-height) - var(--safe-top) - var(--safe-bottom));
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      width: var(--screen-width);
+      height: var(--screen-height);
+      margin: 0;
+      padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+      aspect-ratio: auto;
+      background: #000;
+      overscroll-behavior: contain;
+      touch-action: none;
+    }
+    @supports (height: 100dvh) {
+      #stage.room-immersive { --screen-width: 100dvw; --screen-height: 100dvh; }
+    }
+    #stage.room-immersive #exit-fullscreen {
+      display: block;
+      position: absolute;
+      top: calc(var(--safe-top) + 2px);
+      right: calc(var(--safe-right) + 2px);
+      width: 44px; height: 44px; padding: 0;
+      font-size: 24px; line-height: 1;
+    }
+    #stage.room-immersive #resume-room {
+      bottom: calc(var(--safe-bottom) + 14px);
+    }
+    #stage.room-immersive #unity-canvas {
+      position: absolute;
+      width: min(var(--room-width), calc(var(--room-height) * 16 / 9));
+      height: min(var(--room-height), calc(var(--room-width) * 9 / 16));
+    }
+    @media (orientation: portrait) {
+      #stage.room-immersive.room-immersive-phone {
+        --room-turned: 1;
+        --safe-top: env(safe-area-inset-right, 0px);
+        --safe-right: env(safe-area-inset-bottom, 0px);
+        --safe-bottom: env(safe-area-inset-left, 0px);
+        --safe-left: env(safe-area-inset-top, 0px);
+        --room-width: calc(var(--screen-height) - var(--safe-left) - var(--safe-right));
+        --room-height: calc(var(--screen-width) - var(--safe-top) - var(--safe-bottom));
+        inset: auto;
+        top: calc(var(--screen-height) / 2);
+        left: calc(var(--screen-width) / 2);
+        width: var(--screen-height);
+        height: var(--screen-width);
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+    @media (orientation: landscape) and (max-height: 650px) {
+      main { width: min(100%, calc((100dvh - 49px - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))) * 16 / 9 + 24px)); }
+      header { margin-bottom: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" aria-label="正在加载墨雪">
+    <strong class="room-title">墨雪</strong>
+    <progress id="load-progress" max="100" value="0" aria-label="加载进度"></progress>
+    <span id="load-message" role="alert" hidden></span>
+  </div>
+  <main inert>
+    <header>
+      <h1>墨雪</h1>
+      <button id="fullscreen" type="button" aria-controls="stage" disabled>全屏</button>
+    </header>
+    <div id="stage">
+      <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="0"
+        aria-label="墨雪的互动场景"></canvas>
+      <div id="entry-room" hidden>
+        <img class="entry-image" src="Entry/room.webp" alt="墨雪伏在棋桌前" fetchpriority="high" draggable="false">
+        <img data-light="window" data-src="Entry/window.webp" alt="">
+        <img data-light="hearth" data-src="Entry/hearth.webp" alt="">
+        <img data-light="lamp" data-src="Entry/lamp.webp" alt="">
+        <span class="entry-touch"></span>
+      </div>
+      <button id="engine-retry" type="button" hidden>重试完整场景</button>
+      <button id="resume-room" type="button" hidden>继续播放</button>
+      <button id="exit-fullscreen" type="button" aria-label="退出全屏" title="退出全屏">×</button>
+      <span id="sleep-status" class="sr-only" role="status"></span>
+      <span id="state-readout" class="sr-only" role="status"></span>
+    </div>
+  </main>
+  <script src="room-entry.js?v=entry-1"></script>
+  <script src="room-input.js?v=room-fullscreen-1"></script>
+  <script src="room-fullscreen.js?v=entry-1"></script>
+  <script src="sleep-playback.js?v=entry-1"></script>
+  <script>
+    const objectNames = {window:"窗",lamp:"台灯",bowls:"棋盒",hearth:"壁炉",board:"棋盘",clock:"座钟"};
+    const levels = ["关闭", "轻档", "强档"];
+    const characterLevels = ["关闭", "ASMR1", "ASMR2"];
+    let characterLevel = 0;
+    const readout = document.getElementById("state-readout");
+    window.addEventListener("muxue-level", ({detail}) => {
+      if (detail?.id === "girl" && characterLevels[detail.level] && detail.level !== characterLevel) {
+        characterLevel = detail.level;
+        readout.textContent = "墨雪 · " + characterLevels[characterLevel];
+      } else if (detail && objectNames[detail.id] && levels[detail.level]) {
+        readout.textContent = objectNames[detail.id] + " · " + levels[detail.level];
+      }
+    });
+    const canvas = document.getElementById("unity-canvas");
+    const stage = document.getElementById("stage");
+    const fullscreen = document.getElementById("fullscreen");
+    const exitFullscreen = document.getElementById("exit-fullscreen");
+    const loading = document.getElementById("loading");
+    const loadMessage = document.getElementById("load-message");
+    const loadProgress = document.getElementById("load-progress");
+
+    const entryElement = document.getElementById("entry-room");
+    const retry = document.getElementById("engine-retry");
+    const mix = new URLSearchParams(location.search).get("mix") || "";
+    const entry = createRoomEntry(entryElement, mix);
+    let visible = false;
+    let engineReady = false;
+    function openRoom() {
+      loading.hidden = true;
+      document.querySelector("main").inert = false;
+      fullscreen.disabled = false;
+      if (!visible) {
+        visible = true;
+        window.dispatchEvent(new Event("muxue-room-visible"));
+      }
+    }
+    function showLoadError(error) {
+      console.error(error);
+      if (visible) { retry.hidden = false; return; }
+      loadProgress.hidden = true;
+      loadMessage.textContent = "加载失败，请刷新重试。";
+      loadMessage.hidden = false;
+    }
+    retry.onclick = () => location.reload();
+    installRoomFullscreen(stage, fullscreen, exitFullscreen);
+
+    const config = {
+      arguments: [],
+      matchWebGLToCanvasSize: false,
+#if PROGRESSIVE_ASSET_LOADING
+      primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+      secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+#endif
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner(message, type) {
+        if (type === "error") showLoadError(message);
+        else console.warn(message);
+      },
+    };
+
+    const loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.onerror = () => showLoadError("Unity loader could not be downloaded.");
+    loader.onload = async () => {
+      try {
+        const instance = await createUnityInstance(canvas, config, (progress) => {
+          const percent = Math.round(progress * 100);
+          loadProgress.value = percent;
+        });
+        await entry.settled();
+        engineReady = true;
+        instance.SendMessage("Room Camera", "EnableBrowserInput");
+        // Cycling Unity objects into their selected levels emits intermediate events.
+        // Audio already has these levels and should keep its playback positions.
+        const muteRestoreEvents = e => e.stopImmediatePropagation();
+        window.addEventListener("muxue-level", muteRestoreEvents, true);
+        try { instance.SendMessage("Room Camera", "RestoreListeningMix", entry.code()); }
+        finally { window.removeEventListener("muxue-level", muteRestoreEvents, true); }
+        installRoomInput(canvas, instance);
+        entryElement.hidden = true;
+        openRoom();
+        window.dispatchEvent(new Event("muxue-engine-ready"));
+      } catch (error) {
+        showLoadError(error);
+      }
+    };
+    let started = false;
+    function startEngine() {
+      if (started) return;
+      started = true;
+      document.body.appendChild(loader);
+    }
+    entry.ready.then(() => {
+      if (engineReady) return;
+      entryElement.hidden = false;
+      openRoom();
+      requestAnimationFrame(() => requestAnimationFrame(startEngine));
+    }, startEngine);
+    // Even on a failed or stalled poster request the native scene can still start.
+    setTimeout(startEngine, 5000);
+  </script>
+</body>
+</html>
